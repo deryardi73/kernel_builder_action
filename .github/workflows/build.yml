@@ -33,8 +33,8 @@ jobs:
       - name: Setup Clang
         run: |
           mkdir -p "$GITHUB_WORKSPACE/clang"
-          wget -q https://github.com/ZyCromerZ/Clang/releases/download/12.0.1-20230207-release/Clang-12.0.1-20230207.tar.gz
-          tar -xzf Clang-12.0.1-20230207.tar.gz -C "$GITHUB_WORKSPACE/clang"
+          curl -LO https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/main/clang-r530567.tar.gz
+          tar -xzf clang-r530567.tar.gz -C "$GITHUB_WORKSPACE/clang"
           echo "$GITHUB_WORKSPACE/clang/bin" >> "$GITHUB_PATH"
 
       - name: Verify Clang Version
