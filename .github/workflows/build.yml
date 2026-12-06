@@ -27,8 +27,8 @@ jobs:
       - name: Setup Clang
         run: |
           mkdir -p "$GITHUB_WORKSPACE/clang"
-          wget -q https://github.com/Neutron-Toolchains/clang-build-catalogue/releases/download/26112022/neutron-clang-26112022.tar.zst
-          tar -xf neutron-clang-26112022.tar.zst -C "$GITHUB_WORKSPACE/clang"
+          curl -LO https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/main/clang-r530567.tar.gz
+          tar -xzf clang-r530567.tar.gz -C "$GITHUB_WORKSPACE/clang"
           echo "$GITHUB_WORKSPACE/clang/bin" >> "$GITHUB_PATH"
 
       - name: Verify Clang Version
