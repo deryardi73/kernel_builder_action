@@ -21,5 +21,10 @@ echo "CONFIG_KSU=y" >> $defconfig_path
 cat $defconfig_path | grep CONFIG_KSU=y
 fi
 
+wget https://github.com/deryardi73/gki_kernel/commit/838f86e5ef447a76bbb27815608efc573a33bc75.patch
+patch -p1 < 838f86e5ef447a76bbb27815608efc573a33bc75.patch
+wget https://github.com/deryardi73/gki_kernel/commit/0f74457fc31bccee9cd3003a3729b84535c1c1f0.patch
+patch -p1 < 0f74457fc31bccee9cd3003a3729b84535c1c1f0.patch
+
 #Compile
 make ARCH=arm64 LLVM=1 LLVM_IAS=1 O=out gki_defconfig && make ARCH=arm64 LLVM=1 LLVM_IAS=1 O=out -j$(nproc --all)
