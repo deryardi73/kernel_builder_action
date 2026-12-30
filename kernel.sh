@@ -17,7 +17,8 @@ wget https://raw.githubusercontent.com/JackA1ltman/NonGKI_Kernel_Build_2nd/refs/
 chmod +x susfs_inline_hook_patches.sh && ./susfs_inline_hook_patches.sh
 wget https://raw.githubusercontent.com/deryardi73/manual_hook/refs/heads/main/static_symbol_export.patch;wait;patch -p1 < static_symbol_export.patch
 wget https://raw.githubusercontent.com/deryardi73/manual_hook/refs/heads/main/0002-cip138-st22-on-susfs.patch;wait;patch -p1 < 0002-cip138-st22-on-susfs.patch
-sed -i '3028s/\bf2fs_msg\b/f2fs_err/g' fs/f2fs/super.c
+sed -i '3028s/f2fs_msg(sbi->sb, KERN_ERR,/f2fs_err(sbi,/' fs/f2fs/super.c
+
 #NOMOUNT
 curl https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh | bash -
 echo "CONFIG_NOMOUNT=y" >> $defconfig_path
