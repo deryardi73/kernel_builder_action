@@ -16,7 +16,7 @@ curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/refs/heads/main/kern
 wget https://raw.githubusercontent.com/JackA1ltman/NonGKI_Kernel_Build_2nd/refs/heads/mainline/Patches/susfs_inline_hook_patches.sh
 chmod +x susfs_inline_hook_patches.sh && ./susfs_inline_hook_patches.sh
 wget https://raw.githubusercontent.com/deryardi73/manual_hook/refs/heads/main/static_symbol_export.patch;wait;patch -p1 < static_symbol_export.patch
-wget https://raw.githubusercontent.com/deryardi73/manual_hook/refs/heads/main/inferno-new-cip138.patch;wait;patch -p1 < inferno-new-cip138.patch
+wget https://raw.githubusercontent.com/deryardi73/manual_hook/refs/heads/main/0002-cip138-st22-on-susfs.patch;wait;patch -p1 < 0002-cip138-st22-on-susfs.patch
 
 #NOMOUNT
 curl https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh | bash -
