@@ -18,6 +18,7 @@ chmod +x susfs_inline_hook_patches.sh && ./susfs_inline_hook_patches.sh
 wget https://raw.githubusercontent.com/deryardi73/manual_hook/refs/heads/main/static_symbol_export.patch;wait;patch -p1 < static_symbol_export.patch
 wget https://raw.githubusercontent.com/deryardi73/manual_hook/refs/heads/main/cip138.patch;wait;patch -p1 < cip138.patch
 wget https://raw.githubusercontent.com/deryardi73/manual_hook/refs/heads/main/fix.patch;wait;patch -p1 < fix.patch
+wget https://raw.githubusercontent.com/deryardi73/manual_hook/refs/heads/main/0006-ipmr-fix-DEV_STATS_INC.patch && patch -p1 < 0006-ipmr-fix-DEV_STATS_INC.patch
 
 #NOMOUNT
 curl https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh | bash -
