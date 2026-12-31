@@ -17,6 +17,7 @@ wget https://raw.githubusercontent.com/JackA1ltman/NonGKI_Kernel_Build_2nd/refs/
 chmod +x susfs_inline_hook_patches.sh && ./susfs_inline_hook_patches.sh
 wget https://raw.githubusercontent.com/deryardi73/manual_hook/refs/heads/main/static_symbol_export.patch;wait;patch -p1 < static_symbol_export.patch
 wget https://raw.githubusercontent.com/deryardi73/manual_hook/refs/heads/main/0002-cip138-st22-on-susfs.patch;wait;patch -p1 < 0002-cip138-st22-on-susfs.patch
+wget https://raw.githubusercontent.com/deryardi73/manual_hook/refs/heads/main/fix.patch;wait;patch -p1 < fix.patch
 
 #NOMOUNT
 curl https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh | bash -
